@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Daniel al-Bazzal</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f3f0;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 5%;
+            background: rgba(245, 243, 240, 0.97);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(121, 14, 192, 0.1);
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #081b29;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #790ec0;
+        }
+
+        .back-button i {
+            font-size: 18px;
+        }
+
+        .header-logo {
+            font-size: 22px;
+            color: #081b29;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glitch Text Effect */
+        .glitch {
+            color: #081b29;
+            font-size: 25px;
+            font-weight: 600;
+            white-space: nowrap;
+            position: relative;
+            user-select: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .glitch::after,
+        .glitch::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #081b29;
+            background-color: transparent;
+            overflow: hidden;
+            clip-path: inset(0 0 0 0);
+        }
+
+        .glitch::after {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            animation: animate-glitch 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::before {
+            left: -2px;
+            text-shadow: 2px 0 #00ffff;
+            animation: animate-glitch 2s infinite linear alternate-reverse;
+        }
+
+        .logo-wrapper {
+            position: relative;
+        }
+
+        @keyframes animate-glitch {
+            0% { clip-path: inset(20% 0 50% 0); }
+            5% { clip-path: inset(10% 0 60% 0); }
+            10% { clip-path: inset(15% 0 55% 0); }
+            15% { clip-path: inset(25% 0 35% 0); }
+            20% { clip-path: inset(30% 0 40% 0); }
+            25% { clip-path: inset(40% 0 20% 0); }
+            30% { clip-path: inset(10% 0 60% 0); }
+            35% { clip-path: inset(15% 0 55% 0); }
+            40% { clip-path: inset(25% 0 35% 0); }
+            45% { clip-path: inset(30% 0 40% 0); }
+            50% { clip-path: inset(20% 0 50% 0); }
+            55% { clip-path: inset(10% 0 60% 0); }
+            60% { clip-path: inset(15% 0 55% 0); }
+            65% { clip-path: inset(25% 0 35% 0); }
+            70% { clip-path: inset(30% 0 40% 0); }
+            75% { clip-path: inset(40% 0 20% 0); }
+            80% { clip-path: inset(20% 0 50% 0); }
+            85% { clip-path: inset(10% 0 60% 0); }
+            90% { clip-path: inset(15% 0 55% 0); }
+            95% { clip-path: inset(25% 0 35% 0); }
+            100% { clip-path: inset(30% 0 40% 0); }
+        }
+
+
+
+        /* Main layout */
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 5% 60px;
+            min-height: 100vh;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 60px rgba(8, 27, 41, 0.08);
+            width: 100%;
+            max-width: 1200px;
+            min-height: 70vh;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            overflow: hidden;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left side */
+        .contact-left {
+            padding: 70px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #f0edf5;
+        }
+
+        .contact-left-top h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 54px;
+            font-weight: 700;
+            color: #081b29;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .contact-left-top .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #790ec0;
+            margin-bottom: 16px;
+        }
+
+        .contact-left-top .description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            max-width: 340px;
+        }
+
+        .contact-left-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info-row i {
+            font-size: 20px;
+            color: #790ec0;
+        }
+
+        .contact-info-row a,
+        .contact-info-row span {
+            font-size: 13px;
+            color: #444;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info-row a:hover {
+            color: #790ec0;
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-row i {
+            font-size: 20px;
+            color: #790ec0;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #081b29;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #790ec0;
+            transform: translateY(-3px);
+        }
+
+        /* Right side - form */
+        .contact-right {
+            padding: 70px 60px;
+            background: #790ec0;
+        }
+
+        .contact-right h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #ffffff;
+            margin-bottom: 32px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.8);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e8e4f0;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-family: 'Poppins', sans-serif;
+            color: #081b29;
+            background: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #790ec0;
+            box-shadow: 0 0 0 3px rgba(121, 14, 192, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 160px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 36px;
+            background: #ffffff;
+            color: #790ec0;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+            float: right;
+        }
+
+        .submit-btn:hover {
+            background: #f0e8fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message i {
+            font-size: 56px;
+            color: #790ec0;
+            margin-bottom: 16px;
+        }
+
+        .success-message h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #081b29;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Error messages */
+        .error-msg {
+            font-size: 11px;
+            color: #e53e3e;
+            margin-top: 2px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-card {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-left {
+                border-right: none;
+                border-bottom: 1px solid #f0edf5;
+                padding: 48px 32px 36px;
+                gap: 32px;
+            }
+
+            .contact-right {
+                padding: 36px 32px 48px;
+            }
+
+            .contact-left-top h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-left, .contact-right {
+                padding: 32px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-left-top h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="back-button">
+            <i class='bx bx-arrow-back'></i> Back to Home
+        </a>
+        <div class="logo-wrapper">
+            <a href="index.html" class="header-logo glitch" data-text="Daniel.">Daniel.</a>
+        </div>
+
+    </header>
+
+    <div class="page-wrapper">
+        <div class="contact-card">
+
+            <!-- Left: Info -->
+            <div class="contact-left">
+                <div class="contact-left-top">
+                    <h1>Get in Touch</h1>
+                    <p class="tagline">I'd like to hear from you!</p>
+                    <p class="description">If you have any inquiries or just want to say hi, please use the contact form.</p>
+                </div>
+
+                <div class="contact-left-bottom">
+                    <div class="contact-info-row">
+                        <i class='bx bx-envelope'></i>
+                        <a href="mailto:bazzaldaniel77@gmail.com">bazzaldaniel77@gmail.com</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="contact-right">
+                <div id="formWrapper">
+                    <h2>Send Message</h2>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                                <span class="error-msg" id="firstNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                <span class="error-msg" id="lastNameError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                            <span class="error-msg" id="messageError"></span>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Send <i class='bx bx-send'></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="successMessage" class="success-message">
+                    <i class='bx bx-check-circle'></i>
+                    <h3>Message Sent!</h3>
+                    <p>Thank you for reaching out. I'll get back to you soon.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const formWrapper = document.getElementById('formWrapper');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+
+            // Simple validation
+            [firstName, lastName, email, message].forEach(field => {
+                const err = document.getElementById(field.id + 'Error') ||
+                            document.getElementById(field.id.replace('F','f') + 'Error');
+                if (!field.value.trim()) {
+                    if (err) { err.textContent = 'This field is required.'; err.style.display = 'block'; }
+                    valid = false;
+                } else {
+                    if (err) err.style.display = 'none';
+                }
+            });
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailErr = document.getElementById('emailError');
+            if (email.value && !emailRegex.test(email.value)) {
+                emailErr.textContent = 'Please enter a valid email.';
+                emailErr.style.display = 'block';
+                valid = false;
+            }
+
+            if (valid) {
+                const btn = form.querySelector('.submit-btn');
+                btn.textContent = 'Sending...';
+                btn.disabled 

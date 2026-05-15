@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Daniel al-Bazzal</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap' rel='stylesheet'>
+    <style>
+            /* Loader Styles */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader__balls {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.loader__balls__group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  height: 100px;
+  width: 40px;
+}
+
+.ball {
+  height: 30px;
+  width: 30px;
+  border-radius: 15px;
+  position: absolute;
+  transform-origin: bottom;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ANIMATION BALL 1*/
+.loader__balls__group :nth-child(1) {
+  background: linear-gradient(135deg, #99e2d0 0%, #7dd3c0 100%);
+  animation-name: jumpinBallAnimation1;
+  animation-duration: 1000ms;
+  animation-iteration-count: infinite;
+}
+
+/* ANIMATION BALL 2*/
+.loader__balls__group :nth-child(2) {
+  background: linear-gradient(135deg, #ff79da 0%, #ff6bcb 100%);
+  animation-name: jumpinBallAnimation2;
+  animation-duration: 1000ms;
+  animation-iteration-count: infinite;
+}
+
+/* ANIMATION BALL 3*/
+.loader__balls__group :nth-child(3) {
+  background: linear-gradient(135deg, #9356dc 0%, #8347cc 100%);
+  animation-name: jumpinBallAnimation3;
+  animation-duration: 1000ms;
+  animation-iteration-count: infinite;
+}
+
+@keyframes jumpinBallAnimation1 {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10% {
+    transform: translateY(0) scale(1.3, 0.8);
+  }
+  11% {
+    transform: translateY(0) scale(0.7, 1.2);
+    animation-timing-function: cubic-bezier(0, 0, 0.5, 1);
+  }
+  39% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(0, 0, 0.5, 1);
+  }
+  40% {
+    transform: translateY(-75px) scale(1);
+  }
+  41% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 0);
+  }
+  69% {
+    transform: translateY(0px) scale(1, 1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 0);
+  }
+  70% {
+    transform: translateY(0) scale(1.5, 0.4);
+  }
+  80% {
+    transform: translateY(0) scale(0.8, 1.2);
+  }
+  90% {
+    transform: translateY(0) scale(1.1, 0.8);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes jumpinBallAnimation2 {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10% {
+    transform: translateY(0) scale(1.3, 0.8);
+  }
+  11% {
+    transform: translateY(0) scale(0.7, 1.2);
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  39% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  40% {
+    transform: translateY(-75px) scale(1);
+  }
+  41% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 0.5);
+  }
+  69% {
+    transform: translateY(0px) scale(1, 1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 0.5);
+  }
+  70% {
+    transform: translateY(0) scale(1.5, 0.4);
+  }
+  80% {
+    transform: translateY(0) scale(0.8, 1.2);
+  }
+  90% {
+    transform: translateY(0) scale(1.1, 0.8);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes jumpinBallAnimation3 {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10% {
+    transform: translateY(0) scale(1.3, 0.8);
+  }
+  11% {
+    transform: translateY(0) scale(0.7, 1.2);
+    animation-timing-function: cubic-bezier(0, 1, 0.5, 1);
+  }
+  39% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(0, 1, 0.5, 1);
+  }
+  40% {
+    transform: translateY(-75px) scale(1);
+  }
+  41% {
+    transform: translateY(-75px) scale(1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 1);
+  }
+  69% {
+    transform: translateY(0px) scale(1, 1);
+    animation-timing-function: cubic-bezier(1, 0, 1, 1);
+  }
+  70% {
+    transform: translateY(0) scale(1.5, 0.4);
+  }
+  80% {
+    transform: translateY(0) scale(0.8, 1.2);
+  }
+  90% {
+    transform: translateY(0) scale(1.1, 0.8);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.loader__balls__group .item1 {
+  animation-delay: 0ms;
+}
+.loader__balls__group .item2 {
+  animation-delay: 100ms;
+}
+.loader__balls__group .item3 {
+  animation-delay: 200ms;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: #790ec0;
+            border-radius: 50%;
+            animation: float 20s infinite;
+            animation-timing-function: ease-in-out;
+            box-shadow: 0 0 20px rgba(121, 14, 192, 0.5);
+        }
+
+        .particle:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 60px; height: 60px; top: 20%; right: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 40px; height: 40px; bottom: 30%; left: 70%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 100px; height: 100px; bottom: 15%; right: 15%; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 50px; height: 50px; top: 40%; left: 40%; animation-delay: 3s; }
+        .particle:nth-child(6) { width: 70px; height: 70px; bottom: 20%; left: 5%; animation-delay: 5s; }
+        .particle:nth-child(7) { width: 30px; height: 30px; top: 70%; right: 10%; animation-delay: 6s; }
+        .particle:nth-child(8) { width: 90px; height: 90px; top: 5%; right: 30%; animation-delay: 1.5s; }
+        .particle:nth-child(9) { width: 55px; height: 55px; bottom: 40%; left: 25%; animation-delay: 3.5s; }
+        .particle:nth-child(10) { width: 75px; height: 75px; top: 60%; right: 40%; animation-delay: 2.5s; }
+        .particle:nth-child(11) { width: 45px; height: 45px; top: 80%; left: 15%; animation-delay: 4.5s; }
+        .particle:nth-child(12) { width: 65px; height: 65px; bottom: 10%; right: 5%; animation-delay: 7s; }
+        .particle:nth-child(13) { width: 35px; height: 35px; top: 35%; right: 65%; animation-delay: 5.5s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+                opacity: 0.4;
+            }
+            25% {
+                transform: translateY(-80px) translateX(50px) rotate(90deg) scale(1.1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-120px) translateX(-30px) rotate(180deg) scale(0.9);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translateY(-60px) translateX(70px) rotate(270deg) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+
+        .page-container {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            padding: 12px 24px;
+            background: #790ec0;
+            border: 2px solid #790ec0;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 32px rgba(121, 14, 192, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+                margin-top: 60px;
+            }
+            
+            .description-container {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            
+            .description-card {
+                padding: 25px;
+            }
+            
+            .container {
+                gap: 12px;
+                padding: 0 15px;
+            }
+            
+            .container .glass {
+                width: 140px;
+                height: 170px;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .back-button {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+                margin-top: 50px;
+            }
+            
+            .page-subtitle {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .description-card i {
+                font-size: 2rem;
+            }
+            
+            .description-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .description-card p {
+                font-size: 0.95rem;
+            }
+            
+            .container {
+                gap: 15px;
+                padding: 0 10px;
+            }
+            
+            .container .glass {
+                width: 120px;
+                height: 160px;
+            }
+            
+            .container .glass svg,
+            .container .glass i {
+                font-size: 1.8em;
+            }
+            
+            .container .glass::before {
+                font-size: 0.75rem;
+                height: 35px;
+            }
+            
+            .card-content {
+                padding: 15px 12px;
+            }
+            
+            .card-content p {
+                font-size: 0.65em;
+                line-height: 1.25;
+                padding: 0 10px;
+                word-wrap: break-word;
+                word-break: break-word;
+                hyphens: auto;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .container .glass {
+                width: 220px;
+                height: 160px;
+                margin: 5px;
+                transform: rotate(0deg);
+            }
+            
+            .container .glass::before {
+                font-size: 0.85rem;
+                height: 35px;
+            }
+            
+            .card-content {
+                padding: 18px 15px;
+            }
+            
+            .card-content p {
+                font-size: 0.8em;
+                line-height: 1.35;
+                padding: 0 18px;
+                word-wrap: break-word;
+                word-break: break-word;
+                hyphens: auto;
+            }
+        }
+
+        .back-button:hover {
+            background: #6a0dad;
+            border-color: #6a0dad;
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(121, 14, 192, 0.4);
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #081b29;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease, titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                /* No text shadow */
+            }
+            50% {
+                /* No text shadow */
+            }
+        }
+
+        .page-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #790ec0;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            animation: fadeInDown 0.8s ease 0.2s both, subtitleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes subtitleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section {
+            max-width: 1400px;
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        /* Description Cards */
+        .description-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .description-card {
+            background: #790ec0;
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(121, 14, 192, 0.3);
+        }
+
+        .description-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: #6a0dad;
+            box-shadow: 0 20px 50px rgba(121, 14, 192, 0.5);
+        }
+
+        .description-card i {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            display: block;
+            animation: iconBounce 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .description-card h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .description-card p {
+            color: white;
+            line-height: 1.8;
+            font-size: 1rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Skills Section Title */
+        .skills-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #081b29;
+            margin-bottom: 50px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(8, 27, 41, 0.3);
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        /* Cards */
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            gap: 20px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .container .glass {
+            position: relative;
+            width: 180px;
+            height: 220px;
+            background: #790ec0;
+            box-shadow: 0 25px 25px rgba(121, 14, 192, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+            border-radius: 10px;
+            margin: 0 -45px;
+            transform: rotate(calc(var(--r) * 1deg));
+        }
+        
+        .container:hover .glass {
+            transform: rotate(0deg);
+            margin: 0 10px;
+        }
+        
+        .container .glass:hover {
+            box-shadow: 0 40px 50px rgba(121, 14, 192, 0.5);
+            z-index: 10;
+            background: #6a0dad;
+        }
+
+        .container .glass::before {
+            content: attr(data-text);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .card-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: calc(100% - 40px);
+            padding: 20px 15px;
+            text-align: center;
+        }
+        
+        .card-content p {
+            color: white;
+            font-size: 0.7em;
+            font-weight: 400;
+            line-height: 1.3;
+            margin: 0;
+            text-align: center;
+            word-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+            padding: 0 12px;
+            box-sizing: border-box;
+        }
+
+        .container .glass svg,
+        .container .glass i {
+            font-size: 2.5em;
+            fill: #fff;
+            color: #fff;
+        }
+
+        @media (max-width: 1024px) {
+            .description-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                margin-top: 60px;
+            }
+
+            .description-card {
+                padding: 25px;
+            }
+
+            .container {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container .glass {
+                width: 120px;
+                height: 170px;
+                margin: 5px;
+            }
+            
+            .container:hover .glass {
+                transform: rotate(0deg);
+                margin: 5px;
+            }
+
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .description-card i {
+                font-size: 2rem;
+            }
+
+            .description-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .description-card p {
+                font-size: 0.95rem;
+            }
+            
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .container .glass {
+                width: 200px;
+                height: 120px;
+                margin: 5px;
+                transform: rotate(0deg);
+            }
+
+            .container .glass svg,
+            .container .glass i {
+                font-size: 1.8em;
+            }
+            
+            .container .glass::before {
+                font-size: 0.8rem;
+                height: 30px;
+            }
+            
+            .card-content {
+                padding: 12px 10px;
+            }
+            
+            .card-content p {
+                font-size: 0.75em;
+                line-height: 1.3;
+                padding: 0 15px;
+                word-wrap: break-word;
+                word-break: break-word;
+                hyphens: auto;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .container .glass {
+                width: 200px;
+                height: 170px;
+            }
+            
+            .container .glass::before {
+                font-size: 0.8rem;
+                height: 30px;
+            }
+            
+            .card-content p {
+                font-size: 0.75em;
+                line-height: 1.3;
+                padding: 0 12px;
+                word-wrap: break-word;
+                word-break: break-word;
+                hyphens: auto;
+            }
+        }
+    </style>
+<style>
+/* From Uiverse.io by Vosoone */ 
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  opacity: 1;
+  visibility: visible;
+}
+
+.main-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader {
+  width: 100%;
+}
+
+.trace-bg {
+  stroke: #333;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.trace-flow {
+  stroke-width: 1.8;
+  fill: none;
+  stroke-dasharray: 40 400;
+  stroke-dashoffset: 438;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: flow 3s cubic-bezier(0.5, 0, 0.9, 1) infinite;
+}
+
+.yellow {
+  stroke: #ffea00;
+  color: #ffea00;
+}
+.blue {
+  stroke: #00ccff;
+  color: #00ccff;
+}
+.green {
+  stroke: #00ff15;
+  color: #00ff15;
+}
+.purple {
+  stroke: #9900ff;
+  color: #9900ff;
+}
+.red {
+  stroke: #ff3300;
+  color: #ff3300;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Čip */
+.chip-body {
+  rx: 20;
+  ry: 20;
+}
+
+/* Text uvnitř čipu */
+.chip-text {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Piny */
+.chip-pin {
+  stroke: #444;
+  stroke-width: 0.5;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+}
+</style>
+</head>
+<body>
+
+    <!-- Loading Animation -->
+    <div class="main-container hidden">
+      <div class="loader">
+        <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chipGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2d2d2d"></stop>
+              <stop offset="100%" stop-color="#0f0f0f"></stop>
+            </linearGradient>
+
+            <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#eeeeee"></stop>
+              <stop offset="100%" stop-color="#888888"></stop>
+            </linearGradient>
+
+            <linearGradient id="pinGradient" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#bbbbbb"></stop>
+              <stop offset="50%" stop-color="#888888"></stop>
+              <stop offset="100%" stop-color="#555555"></stop>
+            </linearGradient>
+          </defs>
+
+          <g id="traces">
+            <path d="M100 100 H200 V210 H326" class="trace-bg"></path>
+            <path d="M100 100 H200 V210 H326" class="trace-flow purple"></path>
+
+            <path d="M80 180 H180 V230 H326" class="trace-bg"></path>
+            <path d="M80 180 H180 V230 H326" class="trace-flow blue"></path>
+
+            <path d="M60 260 H150 V250 H326" class="trace-bg"></path>
+            <path d="M60 260 H150 V250 H326" class="trace-flow yellow"></path>
+
+            <path d="M100 350 H200 V270 H326" class="trace-bg"></path>
+            <path d="M100 350 H200 V270 H326" class="trace-flow green"></path>
+
+            <path d="M700 90 H560 V210 H474" class="trace-bg"></path>
+            <path d="M700 90 H560 V210 H474" class="trace-flow blue"></path>
+
+            <path d="M740 160 H580 V230 H474" class="trace-bg"></path>
+            <path d="M740 160 H580 V230 H474" class="trace-flow green"></path>
+
+            <path d="M720 250 H590 V250 H474" class="trace-bg"></path>
+            <path d="M720 250 H590 V250 H474" class="trace-flow red"></path>
+
+            <path d="M680 340 H570 V270 H474" class="trace-bg"></path>
+            <path d="M680 340 H570 V270 H474" class="trace-flow yellow"></path>
+          </g>
+
+          <rect
+            x="330"
+            y="190"
+            width="140"
+            height="100"
+            rx="20"
+            ry="20"
+            fill="url(#chipGradient)"
+            stroke="#222"
+            stroke-width="3"
+            filter="drop-shadow(0 0 6px rgba(0,0,0,0.8))"
+          ></rect>
+
+          <g>
+            <rect
+              x="322"
+              y="205"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="322"
+              y="225"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="322"
+              y="245"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="322"
+              y="265"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+          </g>
+
+          <g>
+            <rect
+              x="470"
+              y="205"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="470"
+              y="225"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="470"
+              y="245"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+            <rect
+              x="470"
+              y="265"
+              width="8"
+              height="10"
+              fill="url(#pinGradient)"
+              rx="2"
+            ></rect>
+          </g>
+
+          <text
+            x="400"
+            y="240"
+            font-family="Arial, sans-serif"
+            font-size="22"
+            fill="url(#textGradient)"
+            text-anchor="middle"
+            alignment-baseline="middle"
+          >
+            Loading
+          </text>
+
+          <circle cx="100" cy="100" r="5" fill="black"></circle>
+          <circle cx="80" cy="180" r="5" fill="black"></circle>
+          <circle cx="60" cy="260" r="5" fill="black"></circle>
+          <circle cx="100" cy="350" r="5" fill="black"></circle>
+
+          <circle cx="700" cy="90" r="5" fill="black"></circle>
+          <circle cx="740" cy="160" r="5" fill="black"></circle>
+          <circle cx="720" cy="250" r="5" fill="black"></circle>
+          <circle cx="680" cy="340" r="5" fill="black"></circle>
+        </svg>
+      </div>
+    </div>
+    
+    <!-- Animated background -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="page-container">
+        <a href="index.html" class="back-button">
+            <i class='bx bx-arrow-back'></i> Back to Home
+        </a>
+        
+        <h1 class="page-title">About Me</h1>
+        <p class="page-subtitle">Passionate Developer | Creative Problem Solver</p>
+        
+        <div class="content-section">
+            <!-- Description Cards -->
+            <div class="description-container">
+                <div class="description-card">
+                    <i class='bx bx-code-alt'></i>
+                    <h3>My Journey</h3>
+                    <p>I'm a passionate Frontend Developer dedicated to crafting elegant and functional web experiences. With expertise in HTML, CSS, and JavaScript, I specialize in creating responsive and engaging websites that prioritize user experience.</p>
+                </div>
+                
+                <div class="description-card">
+                    <i class='bx bx-brain'></i>
+                    <h3>My Philosophy</h3>
+                    <p>Continuously learning and evolving as a developer, I strive to enhance my skills and gain valuable hands-on experience. I embrace challenges with a problem-solving mindset, seeking efficient solutions without unnecessary complexity.</p>
+                </div>
+            </div>
+
+            <!-- Skills Title -->
+            <h2 class="skills-title">My Merits</h2>
+
+            <!-- Cards -->
+            <div class="container">
+              <div data-text="Communication" style="--r:-15;" class="glass">
+                <div class="card-content">
+                  <p>Strong communication skills with English proficiency.</p>
+                </div>
+              </div>
+              <div data-text="Plus" style="--r:5;" class="glass">
+                <div class="card-content">
+                  <p>A video editor.</p>
+                </div>
+              </div>
+              <div data-text="Calm" style="--r:25;" class="glass">
+                <div class="card-content">
+                  <p>Calm and focused under pressure.</p>
+                </div>
+              </div>
+              <div data-text="Creative" style="--r:-10;" class="glass">
+                <div class="card-content">
+                  <p>Designing modern and engaging frontend interfaces.</p>
+                </div>
+              </div>
+              <div data-text="Straightforward" style="--r:15;" class="glass">
+                <div class="card-content">
+                  <p>Always focused on simple, efficient solutions.</p>
+                </div>
+              </div>
+              <div data-text="Learning" style="--r:30;" class="glass">
+                <div class="card-content">
+                  <p>Fast learner.</p>
+                </div>
+              </div>
+              <div data-text="Time" style="--r:-20;" class="glass">
+                <div class="card-content">
+                  <p>Always on Time.</p>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Add event listeners to navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Back to home button
+            const backToHomeBtn = document.querySelector('a[href="index.html"]');
+            if(backToHomeBtn) {
+                backToHomeBtn.addEventListener('click', function(e) {
+                    // Removed loader functionality, navigate directly
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

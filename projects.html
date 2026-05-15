@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Daniel al-Bazzal</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap'
+        rel='stylesheet'>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(121, 14, 192, 0.7);
+            border-radius: 50%;
+            animation: float 20s infinite;
+            box-shadow: 0 0 10px rgba(121, 14, 192, 0.9);
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            animation-delay: 0s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(2) {
+            left: 20%;
+            top: 80%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+
+        .particle:nth-child(3) {
+            left: 60%;
+            top: 10%;
+            animation-delay: 4s;
+            animation-duration: 20s;
+        }
+
+        .particle:nth-child(4) {
+            left: 80%;
+            top: 60%;
+            animation-delay: 6s;
+            animation-duration: 17s;
+        }
+
+        .particle:nth-child(5) {
+            left: 30%;
+            top: 40%;
+            animation-delay: 1s;
+            animation-duration: 16s;
+        }
+
+        .particle:nth-child(6) {
+            left: 70%;
+            top: 30%;
+            animation-delay: 3s;
+            animation-duration: 19s;
+        }
+
+        .particle:nth-child(7) {
+            left: 90%;
+            top: 90%;
+            animation-delay: 5s;
+            animation-duration: 21s;
+        }
+
+        .particle:nth-child(8) {
+            left: 15%;
+            top: 70%;
+            animation-delay: 7s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(9) {
+            left: 25%;
+            top: 15%;
+            animation-delay: 8s;
+            animation-duration: 22s;
+        }
+
+        .particle:nth-child(10) {
+            left: 45%;
+            top: 85%;
+            animation-delay: 9s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(11) {
+            left: 55%;
+            top: 5%;
+            animation-delay: 10s;
+            animation-duration: 18s;
+        }
+
+        .particle:nth-child(12) {
+            left: 85%;
+            top: 35%;
+            animation-delay: 11s;
+            animation-duration: 16s;
+        }
+
+        .particle:nth-child(13) {
+            left: 5%;
+            top: 50%;
+            animation-delay: 12s;
+            animation-duration: 19s;
+        }
+
+        .particle:nth-child(14) {
+            left: 35%;
+            top: 95%;
+            animation-delay: 13s;
+            animation-duration: 17s;
+        }
+
+        .particle:nth-child(15) {
+            left: 65%;
+            top: 25%;
+            animation-delay: 14s;
+            animation-duration: 20s;
+        }
+
+        .particle:nth-child(16) {
+            left: 95%;
+            top: 75%;
+            animation-delay: 15s;
+            animation-duration: 18s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.3;
+            }
+
+            25% {
+                transform: translateY(-100px) translateX(50px) scale(1.2);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-200px) translateX(-50px) scale(0.8);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translateY(-100px) translateX(100px) scale(1.1);
+                opacity: 0.6;
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            padding: 12px 24px;
+            background: #790ec0;
+            border: 2px solid #790ec0;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            background: #6a0dad;
+            border-color: #6a0dad;
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 0 5px 20px rgba(121, 14, 192, 0.4);
+        }
+
+        .back-button i {
+            animation: bounceLeft 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceLeft {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(-5px);
+            }
+        }
+
+        /* Page Container */
+        .page-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+        }
+
+        /* Page Title */
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: #081b29;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px rgba(136, 145, 255, 0.6));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 40px rgba(153, 110, 255, 0.9));
+            }
+        }
+
+        .page-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #790ec0;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Cards Grid */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 20px;
+            justify-items: center;
+        }
+
+        /* Card Styles */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            width: fit-content;
+        }
+
+        .card-link:hover {
+            text-decoration: none;
+        }
+
+        .card {
+            width: 270px;
+            height: 180px;
+            padding: 0.5rem;
+            background: #790ec0;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.440);
+            border-left: 2px solid rgba(255, 255, 255, 0.545);
+            box-shadow: -40px 50px 30px rgba(0, 0, 0, 0.280);
+            transform: skewX(10deg);
+            transition: .4s;
+            overflow: hidden;
+            color: white;
+        }
+
+        .card:hover {
+            height: 300px;
+            transform: skew(0deg);
+        }
+
+        .align {
+            padding: 1rem;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            align-self: flex-start;
+        }
+
+        .red {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ff605c;
+            box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.280);
+        }
+
+        .yellow {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ffbd44;
+            box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.280);
+        }
+
+        .green {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #00ca4e;
+            box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.280);
+        }
+
+        .card h1 {
+            text-align: center;
+            margin: 1.3rem;
+            color: rgb(218, 244, 237);
+            text-shadow: -10px 5px 10px rgba(0, 0, 0, 0.573);
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0 10px;
+            margin: 0 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .card:hover p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                margin-top: 40px;
+                font-size: 2.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 15px;
+            }
+
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .card {
+                min-height: 180px;
+                width: 250px;
+            }
+
+            .card:hover {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-container {
+                padding: 80px 15px 40px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .card h1 {
+                font-size: 1.3rem;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+            }
+
+            .card {
+                width: 220px;
+                height: 160px;
+            }
+
+            .card:hover {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                width: 200px;
+                height: 150px;
+            }
+
+            .card:hover {
+                height: 230px;
+            }
+
+            .card h1 {
+                font-size: 1.2rem;
+            }
+
+            .card p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-button">
+        <i class='bx bx-arrow-back'></i> Back to Home
+    </a>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <h1 class="page-title">My Projects</h1>
+        <p class="page-subtitle">This List will be expanded soon</p>
+
+        <!-- Cards Container -->
+        <div class="cards-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="align">
+                    <span class="red"></span>
+                    <span class="yellow"></span>
+                    <span class="green"></span>
+                </div>
+                <h1>Portfolio Website</h1>
+                <p>
+                    The portfolio you're viewing right now
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <a href="https://03db03.github.io/D.B-s-Japanese-tour-site/Index.html" target="_blank" class="card-link">
+                <div class="card">
+                    <div class="align">
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green"></span>
+                    </div>
+                    <h1>Discover Japan</h1>
+                    <p>
+                        visually appealing website to book a hotel and discover landmarks and interesting places in
+                        japan
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="https://03db03.github.io/D.B-s-Silver-Arms-Site/" target="_blank" class="card-link">
+                <div class="card">
+                    <div class="align">
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green"></span>
+                    </div>
+                    <h1>Silver Arms</h1>
+                    <p>
+                        A cyberpunk themed website where you can buy all types of weapons
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="https://03db03.github.io/D.B-s-Random-Songs-Site/" target="_blank" class="card-link">
+                <div class="card">
+                    <div class="align">
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green"></span>
+                    </div>
+                    <h1>Random Songs</h1>
+                    <p>
+                        some random music on a website with satisfying scrolling and hover effects
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 5 -->
+            <a href="https://03db03.github.io/D.B-s-DBz-Originals-Site/index.html" target="_blank" class="card-link">
+                <div class="card">
+                    <div class="align">
+                        <span class="red"></span>
+                        <span class="yellow"></span>
+                        <span class="green"></span>
+                    </div>
+                    <h1>DBz Originals</h1>
+                    <p>
+                        a minimalistic and modern website that sells original nike shoes
+                    </p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Add navigation functionality to the home link
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ensure the back button works properly
+            const backButton = document.querySelector('.back-button');
+            if (backButton) {
+                backButton.addEventListener('click', function (e) {
+                    // Allow normal navigation
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
