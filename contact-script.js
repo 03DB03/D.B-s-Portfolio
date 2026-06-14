@@ -151,66 +151,36 @@ contactForm.addEventListener('submit', async function(e) {
         messageInput.style.borderColor = '#4caf50';
     }
     
-    // If form is valid, send email
+    // If form is valid: form is DEACTIVATED — no message is sent anywhere.
+    // The submission backend (and its API key) has been removed because this
+    // portfolio is no longer in use. The structure below is kept intact so the
+    // form can be re-wired to a backend later if needed.
     if (isValid) {
-        // Show loading state
-        submitBtn.classList.add('loading');
-        submitBtn.disabled = true;
-        
-        try {
-            // Prepare form data for Web3Forms
-            const formData = new FormData();
-            formData.append('access_key', '06b611bb-139f-4cc6-82a8-95f3985e9c27');
-            formData.append('name', name);
-            formData.append('email', email);
-            formData.append('subject', subject);
-            formData.append('message', message);
-            formData.append('from_name', 'Portfolio Contact Form');
-            
-            // Send to Web3Forms
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            });
-            
-            const result = await response.json();
-            
-            if (result.success) {
-                // Hide form and show success message
-                contactForm.style.display = 'none';
-                successMessage.classList.add('show');
-                
-                // Reset form after 3 seconds
-                setTimeout(() => {
-                    contactForm.reset();
-                    contactForm.style.display = 'flex';
-                    successMessage.classList.remove('show');
-                    submitBtn.classList.remove('loading');
-                    submitBtn.disabled = false;
-                    
-                    // Reset input borders
-                    nameInput.style.borderColor = '#e0e0e0';
-                    emailInput.style.borderColor = '#e0e0e0';
-                    subjectInput.style.borderColor = '#e0e0e0';
-                    messageInput.style.borderColor = '#e0e0e0';
-                    
-                    // Reset email validation icons
-                    emailValid.style.display = 'none';
-                    emailInvalid.style.display = 'none';
-                    
-                    // Reset character count
-                    charCount.textContent = '0';
-                }, 3000);
-            } else {
-                throw new Error(result.message || 'Form submission failed');
-            }
-            
-        } catch (error) {
-            console.error('Error sending email:', error);
-            alert('There was an error sending your message. Please try again.');
-            submitBtn.classList.remove('loading');
-            submitBtn.disabled = false;
-        }
+        // This contact form is no longer active. Notify the user instead of sending.
+        alert('This contact form is currently inactive and messages are not being sent.');
+
+        /*
+        // ── Submission disabled ──────────────────────────────────────────────
+        // To reactivate, plug in your own form backend below (e.g. Web3Forms,
+        // Formspree, or your own server) and add the access key/endpoint there.
+        //
+        // submitBtn.classList.add('loading');
+        // submitBtn.disabled = true;
+        //
+        // const formData = new FormData();
+        // formData.append('name', name);
+        // formData.append('email', email);
+        // formData.append('subject', subject);
+        // formData.append('message', message);
+        //
+        // const response = await fetch('YOUR_FORM_ENDPOINT', {
+        //     method: 'POST',
+        //     body: formData
+        // });
+        // const result = await response.json();
+        // ... handle success / error ...
+        // ─────────────────────────────────────────────────────────────────────
+        */
     }
 });
 
